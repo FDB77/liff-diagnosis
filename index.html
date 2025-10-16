@@ -1,8 +1,29 @@
 <!DOCTYPE html>
 <html>
-  <head><meta charset="utf-8"><title>LIFF Test</title></head>
-  <body>
-    <h1>LIFF診断テストページ</h1>
-    <p>GitHub Pages の動作確認中です。</p>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <title>LIFFテスト</title>
+</head>
+<body>
+  <h1>LIFF診断テスト</h1>
+  <p id="message">読み込み中...</p>
+
+  <!-- 🔻 スクリプトはここ -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script>
+    // LIFF初期化処理
+    liff.init({ liffId: "2008302746-KJWR9V5Z" })
+      .then(() => {
+        if (!liff.isLoggedIn()) {
+          liff.login();
+        } else {
+          liff.getProfile().then(profile => {
+            document.getElementById("message").textContent =
+              `こんにちは、${profile.displayName} さん！`;
+          });
+        }
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
 </html>
